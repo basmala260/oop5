@@ -6,7 +6,7 @@ namespace oop5
     {
         static void Main(string[] args)
         {
-            #region  th_question1
+            /*#region  th_question1
               /*
                * 1)copy reference of another object and become one
                * object(reference)with two names
@@ -18,8 +18,23 @@ namespace oop5
                *   create two independent objects with same values
                * copy reference: two copies allocate to
                *   the same object in memory (same reference)
-               */
+            #endregion
+            */
 
+            #region th_question2
+            /*
+             * 1)shallow copy:create object with same values (value type), same reference of
+             * (reference type)(not deep copy)
+             * 
+             * 2)deep copy: create object with same values but different references
+             * (two independent objects)
+             * 
+             * 3)object share reference of the another object (not independent)
+             * 
+             * 4)create new object with new reference independent from others
+             * 
+             * 5)when use collection deep copy is safer than shallow copy
+             */
             #endregion
         }
     }
