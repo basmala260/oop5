@@ -71,17 +71,50 @@ namespace oop5
 
             #endregion*/
 
-            #region th_question5
+            /*#region th_question5
             /*
              * 1)partial class: class divided into parts , compiler combines them into one class at compile time
              * 
              * 2)to parallel development of code
              *    use with auto generative code 
-                 *    
-                 * 3)partial method : method has implementation in another part of the same partial class
-                 *                    in partial class
-                 *                    compiler removes the call when it has no implementation 
-             */
+             *    
+             * 3)partial method : method has implementation in another part of the same partial class
+             *                    in partial class
+           
+            #endregion*/
+
+            #region objectCopying
+//shipment is abstract class so create object with reference shipment
+            Shipment sh1 = new StandardShipment("SH001",",,,",3,60,new DeliveryAddress("cairo","...",80),"ready");
+            Shipment sh2 = sh1;
+
+            Console.WriteLine("by using equal");
+            Console.WriteLine("before changing status");
+            Console.WriteLine(sh1.Status);
+            Console.WriteLine(sh2.Status);
+
+            sh2.Status = "deliverd";
+            Console.WriteLine("====================");
+            Console.WriteLine("after changing");
+            Console.WriteLine(sh1.Status);
+            Console.WriteLine(sh2.Status);
+
+
+            Shipment sh3 = new StandardShipment("SH003", ",,,", 3, 60, new DeliveryAddress("alex", "...", 80), "deliverd");
+            Shipment sh4 = sh3.CopyShipment();
+
+            Console.WriteLine("by using method");
+            Console.WriteLine("before changing");
+            Console.WriteLine(sh3.Status);
+            Console.WriteLine(sh4.Status);
+
+            sh4.Status = "ready";
+
+            Console.WriteLine("====================");
+            Console.WriteLine("after changing");
+            Console.WriteLine(sh3.Status);
+            Console.WriteLine(sh4.Status);
+
             #endregion
         }
     }
