@@ -83,7 +83,7 @@ namespace oop5
            
             #endregion*/
 
-            #region objectCopying
+           /* #region objectCopying
 //shipment is abstract class so create object with reference shipment
             Shipment sh1 = new StandardShipment("SH001",",,,",3,60,new DeliveryAddress("cairo","...",80),"ready");
             Shipment sh2 = sh1;
@@ -114,6 +114,22 @@ namespace oop5
             Console.WriteLine("after changing");
             Console.WriteLine(sh3.Status);
             Console.WriteLine(sh4.Status);
+
+            #endregion*/
+
+            #region shallow copy
+            Shipment sh1 = new StandardShipment("SH001", ",,,", 3, 60, new DeliveryAddress("cairo", "...", 80), "ready");
+            Shipment sh2 = sh1.ShallowCopy();
+
+            Console.WriteLine("before changing status");
+            Console.WriteLine(sh1.Destination.ReturnCity());
+            Console.WriteLine(sh2.Destination.ReturnCity());
+
+            sh2.Destination.setCity("giza");
+            Console.WriteLine("====================");
+            Console.WriteLine("after changing");
+            Console.WriteLine(sh1.Destination.ReturnCity());
+            Console.WriteLine(sh2.Destination.ReturnCity());
 
             #endregion
         }

@@ -180,7 +180,10 @@ namespace oop5
             return (Shipment)this.MemberwiseClone();
         }
 
-
+        public Shipment ShallowCopy()
+        {
+            return (Shipment)this.MemberwiseClone();
+        }
         #endregion
 
 
