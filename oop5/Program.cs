@@ -59,7 +59,7 @@ namespace oop5
              *   
             #endregion*/
 
-            #region th_question4
+            /*#region th_question4
             /*
              * 1)Extension Method: add method for existing class without updating on class
              * 
@@ -68,6 +68,19 @@ namespace oop5
              * 3)in static class (not original class)
              * 
              * 4)can't access private fields , access public 
+
+            #endregion*/
+
+            #region th_question5
+            /*
+             * 1)partial class: class divided into parts , compiler combines them into one class at compile time
+             * 
+             * 2)to parallel development of code
+             *    use with auto generative code 
+                 *    
+                 * 3)partial method : method has implementation in another part of the same partial class
+                 *                    in partial class
+                 *                    compiler removes the call when it has no implementation 
              */
             #endregion
         }
