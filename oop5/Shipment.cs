@@ -61,6 +61,13 @@ namespace oop5
         }
         //==============================
         public Shipment() { TotalShipmentsCreated++; }
+        
+        //=============================
+          static Shipment()
+        {
+            TotalShipmentsCreated = 0;
+            Console.WriteLine("Shipment System Initialized ");
+        }
         //============================
         #endregion
 
@@ -198,6 +205,11 @@ namespace oop5
                 this.destination = address.DeepCopy(),
                 this.Status
             );
+        }
+
+        public static int GetTotalShipmentsCreated()
+        {
+            return TotalShipmentsCreated;
         }
 
         #endregion
