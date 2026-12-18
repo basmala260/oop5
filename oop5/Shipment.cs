@@ -184,6 +184,20 @@ namespace oop5
         {
             return (Shipment)this.MemberwiseClone();
         }
+
+        public  Shipment DeepCopy()
+        {
+            return new StandardShipment(
+                this.trackingcode,
+                this.description,
+                this.weight,
+                this.deliveryfee,
+        // fields of deliveryaddress is private 
+                this.destination = address.DeepCopy(),
+                this.Status
+            );
+        }
+
         #endregion
 
 

@@ -83,41 +83,41 @@ namespace oop5
            
             #endregion*/
 
-           /* #region objectCopying
-//shipment is abstract class so create object with reference shipment
-            Shipment sh1 = new StandardShipment("SH001",",,,",3,60,new DeliveryAddress("cairo","...",80),"ready");
-            Shipment sh2 = sh1;
+            /* #region objectCopying
+ //shipment is abstract class so create object with reference shipment
+             Shipment sh1 = new StandardShipment("SH001",",,,",3,60,new DeliveryAddress("cairo","...",80),"ready");
+             Shipment sh2 = sh1;
 
-            Console.WriteLine("by using equal");
-            Console.WriteLine("before changing status");
-            Console.WriteLine(sh1.Status);
-            Console.WriteLine(sh2.Status);
+             Console.WriteLine("by using equal");
+             Console.WriteLine("before changing status");
+             Console.WriteLine(sh1.Status);
+             Console.WriteLine(sh2.Status);
 
-            sh2.Status = "deliverd";
-            Console.WriteLine("====================");
-            Console.WriteLine("after changing");
-            Console.WriteLine(sh1.Status);
-            Console.WriteLine(sh2.Status);
+             sh2.Status = "deliverd";
+             Console.WriteLine("====================");
+             Console.WriteLine("after changing");
+             Console.WriteLine(sh1.Status);
+             Console.WriteLine(sh2.Status);
 
 
-            Shipment sh3 = new StandardShipment("SH003", ",,,", 3, 60, new DeliveryAddress("alex", "...", 80), "deliverd");
-            Shipment sh4 = sh3.CopyShipment();
+             Shipment sh3 = new StandardShipment("SH003", ",,,", 3, 60, new DeliveryAddress("alex", "...", 80), "deliverd");
+             Shipment sh4 = sh3.CopyShipment();
 
-            Console.WriteLine("by using method");
-            Console.WriteLine("before changing");
-            Console.WriteLine(sh3.Status);
-            Console.WriteLine(sh4.Status);
+             Console.WriteLine("by using method");
+             Console.WriteLine("before changing");
+             Console.WriteLine(sh3.Status);
+             Console.WriteLine(sh4.Status);
 
-            sh4.Status = "ready";
+             sh4.Status = "ready";
 
-            Console.WriteLine("====================");
-            Console.WriteLine("after changing");
-            Console.WriteLine(sh3.Status);
-            Console.WriteLine(sh4.Status);
+             Console.WriteLine("====================");
+             Console.WriteLine("after changing");
+             Console.WriteLine(sh3.Status);
+             Console.WriteLine(sh4.Status);
 
-            #endregion*/
+             #endregion*/
 
-            #region shallow copy
+            /*#region shallow copy
             Shipment sh1 = new StandardShipment("SH001", ",,,", 3, 60, new DeliveryAddress("cairo", "...", 80), "ready");
             Shipment sh2 = sh1.ShallowCopy();
 
@@ -131,7 +131,28 @@ namespace oop5
             Console.WriteLine(sh1.Destination.ReturnCity());
             Console.WriteLine(sh2.Destination.ReturnCity());
 
+            #endregion*/
+
+            #region deepcopy
+            Shipment sh1 = new StandardShipment("SH001", ",,,", 3, 60, new DeliveryAddress("cairo", "...", 80), "ready");
+            Shipment sh2 = sh1.DeepCopy();
+
+            Console.WriteLine("before changing address");
+            Console.WriteLine(sh1.Destination.ReturnCity());
+            Console.WriteLine(sh2.Destination.ReturnCity());
+
+
+            sh2.Destination.setCity("giza");
+
+
+            Console.WriteLine("after changing address");
+            Console.WriteLine(sh1.Destination.ReturnCity());
+            Console.WriteLine(sh2.Destination.ReturnCity());
+
             #endregion
         }
+
+
+
     }
 }
