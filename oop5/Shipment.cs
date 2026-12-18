@@ -15,6 +15,8 @@ namespace oop5
         private DeliveryAddress destination;
         private DeliveryAddress address;
 
+        public static int TotalShipmentsCreated;
+
         #endregion
 
 
@@ -29,6 +31,7 @@ namespace oop5
             Weight = 1;
             DeliveryFee = 50;
             destination = default;
+            TotalShipmentsCreated++;
 
         }
         //===================================
@@ -42,7 +45,7 @@ namespace oop5
             DeliveryFee = deliveryFee;
             Destination = destination;
             DeliveryAddress address = new DeliveryAddress(city, street, buildingNumber);
-
+            TotalShipmentsCreated++;
         }
         //===================================
         public Shipment(string? trackingCode, string? description, decimal weight,
@@ -54,11 +57,10 @@ namespace oop5
             DeliveryFee = deliveryFee;
             Destination = destination;
             Status = status;
-
-
+            TotalShipmentsCreated++;
         }
         //==============================
-        public Shipment() { }
+        public Shipment() { TotalShipmentsCreated++; }
         //============================
         #endregion
 
