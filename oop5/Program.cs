@@ -21,7 +21,7 @@ namespace oop5
             #endregion
             */
 
-            #region th_question2
+            /*#region th_question2
             /*
              * 1)shallow copy:create object with same values (value type), same reference of
              * (reference type)(not deep copy)
@@ -34,6 +34,28 @@ namespace oop5
              * 4)create new object with new reference independent from others
              * 
              * 5)when use collection deep copy is safer than shallow copy
+       
+            #endregion
+            */
+
+            #region th_question3
+            /*
+             * 1)static field:all objects share same copy in memory
+             *              not related to one object, related to class
+             * instance field:related to one object
+             *              every object has different copy for it
+             *      
+             * 2)static method:call by classs
+             *                 method related to the class not object
+             *   static method cann't access instance instance fields
+             *   
+             * 3)static constructor:initialize static fields in class
+             *            implement once before using  class
+             *            
+             * 4)static class:can't instantiated
+             *                contain static method
+             *                don't conatain instance fields
+             *   no, can't create object
              */
             #endregion
         }
