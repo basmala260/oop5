@@ -38,7 +38,7 @@ namespace oop5
             #endregion
             */
 
-            #region th_question3
+            /*#region th_question3
             /*
              * 1)static field:all objects share same copy in memory
              *              not related to one object, related to class
@@ -56,6 +56,18 @@ namespace oop5
              *                contain static method
              *                don't conatain instance fields
              *   no, can't create object
+             *   
+            #endregion*/
+
+            #region th_question4
+            /*
+             * 1)Extension Method: add method for existing class without updating on class
+             * 
+             * 2)this
+             * 
+             * 3)in static class (not original class)
+             * 
+             * 4)can't access private fields , access public 
              */
             #endregion
         }
