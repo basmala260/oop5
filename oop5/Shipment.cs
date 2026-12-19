@@ -5,7 +5,7 @@ using System.Text;
 
 namespace oop5
 {
-    internal abstract class Shipment : ITrackable
+    internal abstract partial class Shipment : ITrackable
     {
         #region private fields
         private string? trackingcode;
@@ -74,15 +74,8 @@ namespace oop5
 
         #region property
 
-        public string Status { get; set; }
-        //====================TrackingCode================
-        public string? TrackingCode
-        {
-            get
-            {
-                return trackingcode;
-            }
-        }
+        
+        
         //====================Description===================
         public string? Description
         {
@@ -167,22 +160,7 @@ namespace oop5
             Console.WriteLine(Weight);
         }
 
-        public string GetTrackingStatus()
-        {
-            if (Status == "Ready")
-            {
-                return $"Shipment {trackingcode} is Ready.";
-            }
-            else if (Status == "Out for Delivery")
-            {
-                return $"Shipment {trackingcode} is Out for Delivery.";
-            }
-            else if (Status == "Delivered")
-            {
-                return $"Shipment {trackingcode} has been Delivered.";
-            }
-            return Status;
-        }
+        
 
         public Shipment CopyShipment()
         {
