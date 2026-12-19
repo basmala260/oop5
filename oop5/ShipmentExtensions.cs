@@ -7,13 +7,13 @@ namespace oop5
 {
     internal static  class ShipmentExtensions
     {
-       static string GetSummary(this Shipment shipment)
+       public static string GetSummary(this Shipment shipment)
         {
             string summary= $"{shipment.TrackingCode} |{shipment.GetType().Name.Replace("Shipment", "")}| " +
                 $"{ shipment.Weight} KG |{ shipment.Status} ";
             return summary;
         }
-        static bool IsDelivered(this Shipment shipment)
+        public static bool IsDelivered(this Shipment shipment)
         {
             if ( shipment!=null &String.Equals(shipment.Status.ToUpper(), "Delivered"))
                 
