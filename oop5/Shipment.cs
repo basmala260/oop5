@@ -15,7 +15,7 @@ namespace oop5
         private DeliveryAddress destination;
         private DeliveryAddress address;
 
-        public static int TotalShipmentsCreated;
+        public static int TotalShipmentsCreated=0;
 
         #endregion
 
