@@ -34,19 +34,19 @@ namespace oop5
             return Status;
         }
 
-        public string UpdateTrackingStatus()
+        public void UpdateTrackingStatus()
         {
             if (Status != null & String.Equals(Status.ToUpper(), "READY"))
             {
-                Status = Status = "Out for Delivery";
+                Status = "OUT FOR DELIVERY";
+                OnTrackingStatusChanged(Status);
             }
-            else if (Status != null & String.Equals(Status.ToUpper(), "OUT FOR DELIVERY"))
+            else if (Status!= null & String.Equals(Status.ToUpper(), "OUT FOR DELIVERY"))
             {
-                    Status = Status = "Out for Delivery";
-             }  
-                return Status;
-
+                Status ="Delivered";
+                OnTrackingStatusChanged(Status);
             }
+    }
         }
 
     }

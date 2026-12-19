@@ -190,7 +190,18 @@ namespace oop5
             return TotalShipmentsCreated;
         }
 
+        partial void OnTrackingStatusChanged(string newStatus);
+
         #endregion
+
+
+
+        partial void OnTrackingStatusChanged(string newStatus)
+        {
+            Status = newStatus;
+
+            Status = newStatus;
+        }
 
 
     }
