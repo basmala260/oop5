@@ -85,6 +85,8 @@ namespace oop5
 
             /* #region objectCopying
  //shipment is abstract class so create object with reference shipment
+//two copies share same reference (one object with two names)in case of equal
+//in shallow create another object share reference ( if reference type)copy value(if value type)
              Shipment sh1 = new StandardShipment("SH001",",,,",3,60,new DeliveryAddress("cairo","...",80),"ready");
              Shipment sh2 = sh1;
 
@@ -133,7 +135,8 @@ namespace oop5
 
             #endregion*/
 
-            #region deepcopy
+            /*#region deepcopy
+// deep copy create new object(new object) independent from another object 
             Shipment sh1 = new StandardShipment("SH001", ",,,", 3, 60, new DeliveryAddress("cairo", "...", 80), "ready");
             Shipment sh2 = sh1.DeepCopy();
 
@@ -149,6 +152,26 @@ namespace oop5
             Console.WriteLine(sh1.Destination.ReturnCity());
             Console.WriteLine(sh2.Destination.ReturnCity());
 
+            #endregion*/
+
+            #region partical_main
+            Console.WriteLine($"number of objects before{ Shipment.TotalShipmentsCreated}");
+            Shipment sh1 = new StandardShipment("SH001", ",,,", 3, 60, new DeliveryAddress("cairo", "...", 80), "ready");
+            Shipment sh2 = new StandardShipment("SH002", ",,,", 3, 60, new DeliveryAddress("cairo", "...", 80), "ready");
+            Console.WriteLine($"number of objects after{Shipment.TotalShipmentsCreated}");
+            Console.WriteLine($"total number:{Shipment.GetTotalShipmentsCreated()}");
+
+            DeliveryUtilities.PrintSeparator();
+
+            Console.WriteLine("summary of shipment1");
+            ShipmentExtensions.GetSummary(sh1);
+            Console.WriteLine("is delivered(shipment2)");
+            ShipmentExtensions.IsDelivered(sh2);
+
+            DeliveryUtilities.PrintSeparator();
+
+            sh1.UpdateTrackingStatus();
+           
             #endregion
         }
 
